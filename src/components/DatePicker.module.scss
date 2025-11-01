@@ -1,0 +1,167 @@
+.datepicker {
+  width: 100%;
+  max-width: 350px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  padding: 16px;
+  font-family: Roboto, sans-serif;
+}
+
+.datepickerHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.datepickerNavBtn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #333;
+  padding: 8px 12px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+  line-height: 1;
+
+  &:hover {
+    background-color: #f0f0f0;
+  }
+
+  &:active {
+    background-color: #e0e0e0;
+  }
+}
+
+.datepickerMonthYear {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  justify-content: center;
+}
+
+.datepickerSelect {
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  font-weight: 500;
+
+  &:hover {
+    border-color: #999;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+  }
+}
+
+.datepickerWeekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.datepickerWeekday {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #666;
+  padding: 8px 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.datepickerDays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.datepickerDay {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: all 0.2s;
+  color: #333;
+  font-weight: 400;
+
+  &:hover {
+    background-color: #f0f0f0;
+  }
+}
+
+.datepickerDayDisabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+
+  &:hover {
+    background-color: transparent;
+  }
+}
+
+.datepickerDayOtherMonth {
+  color: #bbb;
+}
+
+.datepickerDayToday {
+  font-weight: 700;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background-color: #4a90e2;
+    border-radius: 50%;
+  }
+}
+
+.datepickerDaySelected {
+  background-color: #4a90e2;
+  color: #ffffff;
+  font-weight: 600;
+
+  &::after {
+    display: none;
+  }
+
+  &:hover {
+    background-color: #357abd;
+  }
+}
+
+@media (max-width: 480px) {
+  .datepicker {
+    max-width: 100%;
+    padding: 12px;
+  }
+  
+  .datepickerDay {
+    font-size: 13px;
+  }
+  
+  .datepickerSelect {
+    font-size: 13px;
+    padding: 5px 8px;
+  }
+}
+
